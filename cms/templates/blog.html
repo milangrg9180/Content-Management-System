@@ -1,0 +1,63 @@
+{% extends 'base.html' %} {% block content %}
+
+<div class="row g-4">
+  <!-- Blog List -->
+  <div class="col-md-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="mb-0">Blog Posts</h4>
+      <a class="btn btn-sm btn-dark" href="{% url 'blog_create' %}">+ New</a>
+    </div>
+    <div class="blog-list">
+      {% for blog in blogs %}
+      <a
+        href="{% url 'blog_detail' blog.id %}"
+        class="blog-list-item {% if selected_blog and blog.id == selected_blog.id %}active{% endif %}"
+      >
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div>
+            <h6 class="mb-1">{{ blog.title }}</h6>
+            <small class="text-muted">{{ blog.created_at|date:"M d, Y" }}</small>
+          </div>
+          <span class="text-muted">></span>
+        </div>
+      </a>
+      {% empty %}
+      <div class="blog-list-item text-muted">No blog posts yet.</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Blog Detail -->
+  <div class="col-md-8">
+    {% if selected_blog %}
+    <article class="blog-detail-card">
+      <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+        <div>
+          <h2 class="mb-1">{{ selected_blog.title }}</h2>
+          <p class="text-muted mb-0">{{ selected_blog.created_at|date:"F d, Y" }}</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a class="btn btn-sm btn-outline-primary" href="{% url 'blog_edit' selected_blog.id %}"
+            >Edit</a
+          >
+          <a class="btn btn-sm btn-outline-danger" href="{% url 'blog_delete' selected_blog.id %}"
+            >Delete</a
+          >
+        </div>
+      </div>
+      {% if selected_blog.image %}
+      <img src="{{ selected_blog.image.url }}" class="img-fluid rounded-3 mb-3 blog-hero-image" />
+      {% endif %}
+      <p class="blog-content mb-0">{{ selected_blog.description }}</p>
+    </article>
+
+    {% else %}
+    <div class="blog-detail-card text-center py-5">
+      <h5>Select a blog to read</h5>
+      <p class="text-muted mb-0">Click any blog title from the list.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

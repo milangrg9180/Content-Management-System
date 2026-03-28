@@ -1,0 +1,70 @@
+{% extends 'base.html' %} {% block content %}
+
+<section class="p-4 p-md-5 rounded-4 bg-white shadow-sm mb-4">
+  <h1 class="display-6 fw-semibold mb-2">Welcome to CMS</h1>
+  <p class="lead mb-0">Manage content from pages, Django admin, or REST APIs.</p>
+</section>
+
+{% for section in sections %}
+<div class="row align-items-center mb-5">
+  <div class="col-md-6">
+    <h2>{{ section.title }}</h2>
+    <p>{{ section.subtitle }}</p>
+  </div>
+  <div class="col-md-6">
+    {% if section.image %}
+    <img src="{{ section.image.url }}" class="img-fluid rounded-3 shadow-sm" />
+    {% endif %}
+  </div>
+</div>
+{% endfor %}
+
+<hr />
+
+<!-- Services -->
+<h3 class="text-center mb-4">Our Services</h3>
+<div class="row">
+  {% for service in services %}
+  <div class="col-md-4 mb-3">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">{{ service.name }}</h5>
+        <p class="card-text">{{ service.description }}</p>
+      </div>
+      <div class="card-footer bg-white border-0">
+        <a href="{% url 'service_detail' service.id %}" class="btn btn-sm btn-outline-dark"
+          >View</a
+        >
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<hr />
+
+<!-- Blogs -->
+<h3 class="text-center mb-4">Latest Blogs</h3>
+<div class="row">
+  {% for blog in blogs %}
+  <div class="col-md-4 mb-3">
+    <div class="card h-100 blog-preview-card">
+      {% if blog.image %}
+      <img src="{{ blog.image.url }}" class="card-img-top blog-preview-image" />
+      {% endif %}
+      <div class="card-body">
+        <h5 class="mb-2">{{ blog.title }}</h5>
+        <p class="text-muted small mb-2">{{ blog.created_at|date:"M d, Y" }}</p>
+        <p>{{ blog.description|truncatewords:20 }}</p>
+      </div>
+      <div class="card-footer bg-white border-0">
+        <a href="{% url 'blog_detail' blog.id %}" class="btn btn-sm btn-outline-dark"
+          >Read</a
+        >
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

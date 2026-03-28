@@ -1,0 +1,25 @@
+{% extends 'base.html' %} {% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3 class="mb-0">Our Services</h3>
+  <a class="btn btn-sm btn-dark" href="{% url 'service_create' %}">+ New Service</a>
+</div>
+<div class="row">
+  {% for service in services %}
+  <div class="col-md-4 mb-3">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">{{ service.name }}</h5>
+        <p class="card-text">{{ service.description|truncatewords:15 }}</p>
+        <div class="d-flex gap-3">
+          <a href="{% url 'service_detail' service.id %}" class="text-primary"
+            >View Details</a
+          >
+          <a href="{% url 'service_edit' service.id %}">Edit</a>
+          <a href="{% url 'service_delete' service.id %}" class="text-danger">Delete</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
